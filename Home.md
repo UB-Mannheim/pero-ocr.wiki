@@ -44,7 +44,7 @@ pip install .
 `pero_ocr_web` is installed in the same virtual Python environment with the following instructions.
 
 ```
-# Enter a base directory for the installation.
+# Enter the base directory for the installation.
 cd ~/src/github/DCGM
 
 # Activate the virtual Python environment (if necessary).
@@ -88,3 +88,25 @@ cp config_example.py config.py
 cp layout_client/config_example.ini layout_client/config.ini
 cp ocr_client/config_example.ini ocr_client/config.ini
 ```
+
+### Run pero_ocr_web
+
+The web applicatrion `pero_ocr_web` is started with the following instructions.
+
+```
+# Enter the base directory for the installation.
+cd ~/src/github/DCGM
+
+# Activate the virtual Python environment (if necessary).
+source venv3.9/bin/activate
+
+# Enter the source directory for pero_ocr_web.
+cd pero_ocr_web
+
+# Start the web application.
+python run_app.py
+```
+
+Now connect your web browser to http://127.0.0.1:2000/, sign up, log in and add your first document. Upload also a few page images.
+
+TODO: The next step would be running the layout analysis. That step is not possible because there is no layout detector offered.
