@@ -91,7 +91,8 @@ cp ocr_client/config_example.ini ocr_client/config.ini
 
 ### Run pero_ocr_web
 
-The web applicatrion `pero_ocr_web` is started with the following instructions.
+Did you create all required folders (see `config.py` above)?
+Then you are ready to start the web applicatrion `pero_ocr_web` with the following instructions.
 
 ```
 # Enter the base directory for the installation.
