@@ -6,7 +6,13 @@ The instructions here document our experience with the installation of the PERO 
 
 ### Preconditions
 
-We tried the installation on a current Debian GNU stable.
+We tried the installation on a current Debian GNU stable. At least these packages will be needed:
+
+```
+apt install libsqlite3-0 python3-venv
+```
+
+TODO: Run test installation on a minimal Debian installation to find other required packages.
 
 ### Install pero-ocr
 
@@ -20,6 +26,7 @@ cd ~/src/github/DCGM
 # Create and activate the virtual Python environment.
 python3.9 -m venv venv3.9
 source venv3.9/bin/activate
+pip install -U pip setuptools wheel
 
 # Get source code for pero-ocr.
 git clone https://github.com/DCGM/pero-ocr.git
@@ -30,4 +37,54 @@ vim setup.py
 
 # Run installation.
 pip install .
+```
+
+### Install pero_ocr_web
+
+`pero_ocr_web` is installed in the same virtual Python environment with the following instructions.
+
+```
+# Enter a base directory for the installation.
+cd ~/src/github/DCGM
+
+# Activate the virtual Python environment (if necessary).
+source venv3.9/bin/activate
+
+# Get source code for pero_ocr_web.
+git clone https://github.com/DCGM/pero_ocr_web.git
+cd pero_ocr_web
+
+# Install required packages.
+pip install arabic_reshaper dateutils drymail config psycopg2 email-validator Flask Flask-Bootstrap Flask-Dropzone Flask-JSGlue Flask-Login Flask-WTF Jinja2 Levenshtein natsort numpy SQLAlchemy opencv-python
+
+# Start the web application.
+python run_app.py
+```
+
+Now patch $VIRTUAL_ENV/lib/python*/site-packages/flask_jsglue.py using the following patch:
+
+```
+--- ../pero_ocr_web/venv3.9/lib/python3.9/site-packages/flask_jsglue.py 2022-06-01 15:15:25.720490791 +0200
++++ /home/stweil/src/github/DCGM/venv3.9/lib/python3.9/site-packages/flask_jsglue.py    2022-06-01 18:09:23.499253413 +0200
+@@ -1,6 +1,5 @@
+ from flask import current_app, make_response, url_for
+-from jinja2.utils import markupsafe
+-from markupsafe import Markup
++from jinja2 import Markup
+ import re, json
+ 
+ JSGLUE_JS_PATH = '/jsglue.js'
+```
+
+Now continue the installation:
+
+```
+# Fix configuration templates.
+# Look for "/home" and make sure that those files and folders exist.
+vim config_example.py layout_client/config_example.ini ocr_client/config_example.ini
+
+# Copy the configuration templates.
+cp config_example.py config.py
+cp layout_client/config_example.ini layout_client/config.ini
+cp ocr_client/config_example.ini ocr_client/config.ini
 ```
