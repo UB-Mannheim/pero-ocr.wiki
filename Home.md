@@ -89,7 +89,7 @@ cp layout_client/config_example.ini layout_client/config.ini
 cp ocr_client/config_example.ini ocr_client/config.ini
 ```
 
-### Run pero_ocr_web
+## Run pero_ocr_web
 
 Did you create all required folders (see `config.py` above)?
 Then you are ready to start the web applicatrion `pero_ocr_web` with the following instructions.
@@ -110,4 +110,8 @@ python run_app.py
 
 Now connect your web browser to http://127.0.0.1:2000/, sign up, log in and add your first document. Upload also a few page images.
 
+## Open issues
+
 TODO: The next step would be running the layout analysis. That step is not possible because there is no layout detector offered.
+
+It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes.
