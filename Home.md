@@ -1,8 +1,10 @@
-Welcome to the pero-ocr wiki!
+Welcome to the PERO OCR wiki of UB Mannheim!
+
+Please note that this wiki is not the official documentation, but work in progress which can contain wrong information.
 
 ## Installation
 
-The instructions here document our experience with the installation of the PERO OCR web application.
+The instructions here document our experience with a local installation of the PERO OCR web application.
 
 ### Preconditions
 
@@ -89,7 +91,7 @@ cp layout_client/config_example.ini layout_client/config.ini
 cp ocr_client/config_example.ini ocr_client/config.ini
 ```
 
-## Run pero_ocr_web
+## Run PERO OCR web application
 
 Did you create all required folders (see `config.py` above)?
 Then you are ready to start the web applicatrion `pero_ocr_web` with the following instructions.
