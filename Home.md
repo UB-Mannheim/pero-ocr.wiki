@@ -114,6 +114,14 @@ Now connect your web browser to http://127.0.0.1:2000/, sign up, log in and add 
 
 ## Open issues
 
-TODO: The next step would be running the layout analysis. That step is not possible because there is no layout detector offered.
+~TODO: The next step would be running the layout analysis. That step is not possible because there is no layout detector offered.~
+This was fixed by running
+```
+# Update database_url in layout_client/register_layout_detectors.py, then add the layout detectors.
+vim layout_client/register_layout_detectors.py
+python layout_client/register_layout_detectors.py -d /home/stweil/data/pero_ocr_web_data/db.sqlite
+```
+
+TODO: Now it is possible to trigger the layout analysis, but it is not started. Maybe some worker process is still missing?
 
 It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes.
