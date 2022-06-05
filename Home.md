@@ -158,4 +158,47 @@ It starts in the worker ("client") process, but requires layout detectors (compl
 
 TODO: Models for OCR and language models are also required and mostly unavailable.
 
+TODO: Even with available models, OCR throws an error:
+```
+REQUEST
+##############################################################
+REQUEST ID: eb325fcd-3c5b-459f-8ccd-53711805df78
+LAYOUT DETECTOR ID: 31aa5818-5e73-4825-b6c2-9013096901b5
+IMAGES IDS:
+9385ae5c-235b-403e-bf20-3ec27d3565a2
+##############################################################
+
+GETTING LAYOUT DETECTOR: 31aa5818-5e73-4825-b6c2-9013096901b5
+
+GETTING IMAGES
+##############################################################
+1/1 GETTING IMAGE: 9385ae5c-235b-403e-bf20-3ec27d3565a2
+##############################################################
+
+STARTING PARSE FOLDER: /Users/stweil/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py
+##############################################################
+python /Users/stweil/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py -c ./layout_detector/config.ini /Users/stweil/data/pero_ocr_web_data/layout_analysis_client/eb325fcd-3c5b-459f-8ccd-53711805df78
+[WARNING] 2022-06-05 17:22:56,082 - tensorflow - From /Users/stweil/src/github/DCGM/venv3.8/lib/python3.8/site-packages/tensorflow/python/compat/v2_compat.py:107: disable_resource_variables (from tensorflow.python.ops.variable_scope) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+numba available, importing jit
+./layout_detector/./ParseNet.pb loaded
+graph initialized
+LayoutEngine params are line_end_weight:1.0 vertical_line_connection_range:5 smooth_line_predictions:True line_detection_threshold:0.2 adaptive_downsample:True
+/Users/stweil/src/github/DCGM/venv3.8/lib/python3.8/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and will be removed in 0.15, please use 'weights' instead.
+  warnings.warn(
+/Users/stweil/src/github/DCGM/venv3.8/lib/python3.8/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and will be removed in 0.15. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Pretrained layers
+[Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False), Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False), Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)), ReLU(inplace=True), MaxPool2d(kernel_size=(2, 1), stride=(2, 1), padding=0, dilation=1, ceil_mode=False)]
+Traceback (most recent call last):
+  File "/Users/stweil/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py", line 338, in <module>
+    main()
+  File "/Users/stweil/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py", line 287, in main
+    raise Exception(
+Exception: Either INPUT_IMAGE_PATH or INPUT_XML_PATH has to be specified. Both are missing in ./layout_detector/config.ini.
+##############################################################
+PARSE FOLDER FAILED, SETTING REQUEST TO FAILED
+```
+
 It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes. Using `APPLICATION_ROOT` for that was not successful.
