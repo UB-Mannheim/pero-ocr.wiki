@@ -156,4 +156,6 @@ This was fixed by running `register_layout_detectors.py`.
 TODO: Now it is possible to trigger the layout analysis. ~, but it is not started. Maybe some worker process is still missing?~
 It starts in the worker ("client") process, but requires layout detectors (complex_printed_and_handwritten_layout, complex_printed_and_handwritten_layout_(experimental), printed_layout, simple_threshold_region). Most of them are currently unavailable.
 
+TODO: Models for OCR and language models are also required and mostly unavailable.
+
 It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes. Using `APPLICATION_ROOT` for that was not successful.
