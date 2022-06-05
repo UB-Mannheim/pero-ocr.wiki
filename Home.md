@@ -101,7 +101,10 @@ python layout_client/register_layout_detectors.py -d $HOME/data/pero_ocr_web_dat
 # Update database_url in ocr_client/register_baseline.py, then register the baselines.
 vim ocr_client/register_baseline.py
 python ocr_client/register_baseline.py -d $HOME/data/pero_ocr_web_data/db.sqlite
-# Update database_url in layout_client/register_ocr.py, then add the ocr detectors.
+# Update database_url in ocr_client/register_language_model.py, then add the ocr language models.
+vim ocr_client/register_language_model.py
+python ocr_client/register_language_model.py.py -d $HOME/data/pero_ocr_web_data/db.sqlite
+# Update database_url in ocr_client/register_ocr.py, then add the ocr detectors.
 vim ocr_client/register_ocr.py
 python ocr_client/register_ocr.py -d $HOME/data/pero_ocr_web_data/db.sqlite
 ```
