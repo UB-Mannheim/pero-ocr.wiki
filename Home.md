@@ -127,6 +127,13 @@ python run_app.py
 
 Now connect your web browser to http://127.0.0.1:2000/, sign up, log in and add your first document. Upload also a few page images.
 
+The layout analysis and OCR expect a trusted user with e-mail address `client@client.cz` and password `client`.
+Sign up using these values and set that user to trusted:
+
+```
+python utils/set_user_to_trusted.py -d $HOME/data/pero_ocr_web_data/db.sqlite -e client@client.cz
+```
+
 ## Useful commands
 
 ```
