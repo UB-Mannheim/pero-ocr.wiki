@@ -56,8 +56,13 @@ source venv3.9/bin/activate
 git clone https://github.com/DCGM/pero_ocr_web.git
 cd pero_ocr_web
 
-# Install required packages.
+# Install required Python packages.
 pip install arabic_reshaper dateutils drymail config psycopg2 email-validator Flask Flask-Bootstrap Flask-Dropzone Flask-JSGlue Flask-Login Flask-WTF Jinja2 Levenshtein natsort numpy SQLAlchemy opencv-python
+
+# Install Node packages.
+cd app
+npm install
+npm audit fix
 
 # Start the web application.
 python run_app.py
