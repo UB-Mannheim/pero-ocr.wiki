@@ -112,7 +112,7 @@ python ocr_client/register_ocr.py -d $HOME/data/pero_ocr_web_data/db.sqlite
 ## Run PERO OCR web application
 
 Did you create all required folders (see `config.py` above)?
-Then you are ready to start the web applicatrion `pero_ocr_web` with the following instructions.
+Then you are ready to start the web application `pero_ocr_web` with the following instructions.
 
 ```
 # Enter the base directory for the installation.
@@ -123,6 +123,10 @@ source venv3.9/bin/activate
 
 # Enter the source directory for pero_ocr_web.
 cd pero_ocr_web
+
+# Run the worker processes for layout analysis and OCR requests.
+# This can also be done in a separate terminal, so log output is not mixed with the web application.
+python run_clients.py &
 
 # Start the web application.
 python run_app.py
@@ -149,6 +153,7 @@ sqlite3 ~/data/pero_ocr_web_data/db.sqlite .dump
 ~TODO: The next step would be running the layout analysis. That step is not possible because there is no layout detector offered.~
 This was fixed by running `register_layout_detectors.py`.
 
-TODO: Now it is possible to trigger the layout analysis, but it is not started. Maybe some worker process is still missing?
+TODO: Now it is possible to trigger the layout analysis. ~, but it is not started. Maybe some worker process is still missing?~
+It starts in the worker ("client") process, but requires layout detectors (complex_printed_and_handwritten_layout, complex_printed_and_handwritten_layout_(experimental), printed_layout, simple_threshold_region). Most of them are currently unavailable.
 
-It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes.
+It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes. Using `APPLICATION_ROOT` for that was not successful.
