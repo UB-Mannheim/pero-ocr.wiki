@@ -124,7 +124,7 @@ This was fixed by running
 ```
 # Update database_url in layout_client/register_layout_detectors.py, then add the layout detectors.
 vim layout_client/register_layout_detectors.py
-python layout_client/register_layout_detectors.py -d /home/stweil/data/pero_ocr_web_data/db.sqlite
+python layout_client/register_layout_detectors.py -d $HOME/data/pero_ocr_web_data/db.sqlite
 ```
 
 TODO: Now it is possible to trigger the layout analysis, but it is not started. Maybe some worker process is still missing?
