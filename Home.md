@@ -202,3 +202,15 @@ PARSE FOLDER FAILED, SETTING REQUEST TO FAILED
 ```
 
 It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannheim.de/pero-ocr. This requires additional code changes. Using `APPLICATION_ROOT` for that was not successful.
+
+## Links
+
+* PERO OCR (GitHub) – https://github.com/DCGM/pero-ocr
+* PERO OCR web application (GitHub) – https://github.com/DCGM/pero_ocr_web
+* PERO API documentation – https://app.swaggerhub.com/apis/LachubCz/PERO-API/1.0.3
+* LGTM results for pero_ocr_web – https://lgtm.com/projects/g/DCGM/pero_ocr_web/alerts
+
+## Publications
+
+* Machine learning in Czech libraries - OCR for early
+printed and handwritten documents – https://opus4.kobv.de/opus4-bib-info/frontdoor/deliver/index/docId/17860/file/Zabicka_OCR_2022_Leipzig.pdf
