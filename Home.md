@@ -158,6 +158,8 @@ It starts in the worker ("client") process, but requires layout detectors (compl
 
 TODO: Models for OCR and language models are also required and mostly unavailable.
 
+TODO: The original code of `pero_ocr_web` has parts which expect a sqlite database, while other parts require a postgresql database. Which kind of database should be used?
+
 TODO: Even with available models, OCR throws an error:
 ```
 REQUEST
