@@ -3,14 +3,12 @@
 These examples run layout recognition and text recognition on all images in directory `images`.
 
 ```
-cd ~/src/github/DCGM
-source venv3.9/bin/activate
+source ~/src/github/DCGM/venv3.9/bin/activate
 python -u ~/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py -c ~/src/github/DCGM/pero-ocr/demo/config.ini -i images --output-xml-path output
 ```
 
 ```
-cd ~/src/github/DCGM
-source venv3.9/bin/activate
+source ~/src/github/DCGM/venv3.9/bin/activate
 python -u ~/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py -c ~/src/github/DCGM/pero-ocr/demo/config.ini -i images --output-xml-path out/page --output-alto-path out/alto --output-transcriptions-file-path out/text --output-render-path out/render --output-line-path out/line --output-logit-path out/logit
 ```
 
