@@ -11,7 +11,7 @@ The instructions here document our experience with a local installation of the P
 We tried the installation on a current Debian GNU stable. At least these packages will be needed:
 
 ```
-apt install libsqlite3-0 python3-venv
+apt install libpq-dev libpython3-dev python3-venv
 ```
 
 TODO: Run test installation on a minimal Debian installation to find other required packages.
