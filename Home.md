@@ -216,3 +216,8 @@ It would also be nice to run PERO OCR on a URL like https://ocr-bw.bib.uni-mannh
 
 * Machine learning in Czech libraries - OCR for early
 printed and handwritten documents – https://opus4.kobv.de/opus4-bib-info/frontdoor/deliver/index/docId/17860/file/Zabicka_OCR_2022_Leipzig.pdf
+* https://docplayer.cz/171143330-Pero-ocr-for-old-er-documents-michal-hradis-petr-zabicka-alzbeta-zavrelova.html
+* User manual – https://www.fit.vut.cz/research/product-file/666/User%20manual%20OCR.pdf
+* AT-ST: Self-Training Adaptation Strategy for OCR in Domains with Limited Transcriptions – https://arxiv.org/pdf/2104.13037v1.pdf
+
+* Handwritten Text Recognition in Historical Documents – https://repositum.tuwien.at/retrieve/10807
