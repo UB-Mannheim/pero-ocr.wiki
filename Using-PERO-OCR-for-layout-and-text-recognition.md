@@ -2,11 +2,13 @@
 
 These examples run layout recognition and text recognition on all images in directory `images`.
 
+The first example only creates PAGE XML output:
 ```
 source ~/src/github/DCGM/venv3.9/bin/activate
 python -u ~/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py -c ~/src/github/DCGM/pero-ocr/demo/config.ini -i images --output-xml-path output
 ```
 
+The second example creates PAGE and ALTO XML, text output and other output information: 
 ```
 source ~/src/github/DCGM/venv3.9/bin/activate
 python -u ~/src/github/DCGM/pero-ocr/user_scripts/parse_folder.py -c ~/src/github/DCGM/pero-ocr/demo/config.ini -i images --output-xml-path out/page --output-alto-path out/alto --output-transcriptions-file-path out/text --output-render-path out/render --output-line-path out/line --output-logit-path out/logit
